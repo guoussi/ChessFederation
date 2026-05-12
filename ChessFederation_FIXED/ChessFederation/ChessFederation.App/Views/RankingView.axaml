@@ -1,0 +1,70 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ChessFederation.App.ViewModels"
+             xmlns:m="using:ChessFederation.Core.Models"
+             x:Class="ChessFederation.App.Views.RankingView"
+             x:DataType="vm:RankingViewModel">
+
+  <DockPanel Margin="16">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+      <TextBlock Text="Classement ELO" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+      <TextBlock Text="{Binding Status}" Foreground="Gray"
+                 VerticalAlignment="Center" Margin="14,0" FontSize="13"/>
+    </DockPanel>
+
+    <Grid ColumnDefinitions="*,320">
+
+      <!-- Tableau classement -->
+      <DockPanel Grid.Column="0" Margin="0,0,12,0">
+        <TextBlock DockPanel.Dock="Top" Text="Classement général"
+                   FontWeight="SemiBold" Margin="0,0,0,6" FontSize="13"/>
+        <DataGrid ItemsSource="{Binding Rows}"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="#"       Binding="{Binding Rank}"    Width="45"  MinWidth="35"/>
+            <DataGridTextColumn Header="Joueur"  Binding="{Binding Name}"    Width="*"   MinWidth="120"/>
+            <DataGridTextColumn Header="Pays"    Binding="{Binding Country}" Width="70"  MinWidth="50"/>
+            <DataGridTextColumn Header="ELO"     Binding="{Binding Elo}"     Width="65"  MinWidth="50"/>
+            <DataGridTextColumn Header="Parties" Binding="{Binding Games}"   Width="65"  MinWidth="50"/>
+            <DataGridTextColumn Header="V"       Binding="{Binding Wins}"    Width="45"  MinWidth="35"/>
+            <DataGridTextColumn Header="N"       Binding="{Binding Draws}"   Width="45"  MinWidth="35"/>
+            <DataGridTextColumn Header="D"       Binding="{Binding Losses}"  Width="45"  MinWidth="35"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+
+      <!-- Historique ELO d'un joueur -->
+      <DockPanel Grid.Column="1">
+        <TextBlock DockPanel.Dock="Top" Text="Historique ELO"
+                   FontWeight="SemiBold" Margin="0,0,0,8" FontSize="13"/>
+        <ComboBox DockPanel.Dock="Top"
+                  ItemsSource="{Binding AllPlayers}"
+                  DisplayMemberBinding="{Binding FullName}"
+                  HorizontalAlignment="Stretch"
+                  PlaceholderText="Choisir un joueur..."
+                  Margin="0,0,0,8"
+                  SelectionChanged="OnPlayerSelected"/>
+        <DataGrid ItemsSource="{Binding History}"
+                  IsReadOnly="True"
+                  AutoGenerateColumns="False"
+                  GridLinesVisibility="Horizontal"
+                  HorizontalScrollBarVisibility="Auto"
+                  VerticalScrollBarVisibility="Auto">
+          <DataGrid.Columns>
+            <DataGridTextColumn Header="Date"
+                                Binding="{Binding Date, StringFormat='{}{0:dd/MM/yy}'}"
+                                Width="80" MinWidth="65"/>
+            <DataGridTextColumn Header="Avant" Binding="{Binding RatingBefore}" Width="60" MinWidth="45"/>
+            <DataGridTextColumn Header="Après" Binding="{Binding RatingAfter}"  Width="60" MinWidth="45"/>
+            <DataGridTextColumn Header="Δ"     Binding="{Binding Delta}"        Width="55" MinWidth="40"/>
+          </DataGrid.Columns>
+        </DataGrid>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

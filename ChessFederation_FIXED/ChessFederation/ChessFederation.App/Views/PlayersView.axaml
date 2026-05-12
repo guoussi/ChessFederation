@@ -1,0 +1,92 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ChessFederation.App.ViewModels"
+             x:Class="ChessFederation.App.Views.PlayersView"
+             x:DataType="vm:PlayersViewModel">
+
+  <DockPanel Margin="16">
+
+    <!-- Toolbar -->
+    <Border DockPanel.Dock="Top" Margin="0,0,0,10">
+      <DockPanel>
+        <TextBlock Text="Joueurs" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+          <Button Content="+ Nouveau" Command="{Binding AddNewCommand}" Padding="10,5"/>
+          <Button Content="✏ Éditer" Command="{Binding EditSelectedCommand}" Padding="10,5"
+                  IsEnabled="{Binding SelectedPlayer, Converter={x:Static ObjectConverters.IsNotNull}}"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- Barre de statut -->
+    <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}"
+               Foreground="Gray" Margin="0,6,0,0" FontSize="12"/>
+
+    <!-- Formulaire édition (panneau droit) -->
+    <Border DockPanel.Dock="Right" Width="290" IsVisible="{Binding IsEditing}"
+            Background="#F5F7FA" BorderBrush="#C8D0DC" BorderThickness="1"
+            CornerRadius="6" Margin="12,0,0,0">
+      <ScrollViewer Padding="14">
+        <StackPanel Spacing="6">
+          <TextBlock Text="Fiche Joueur" FontWeight="Bold" FontSize="14" Margin="0,0,0,8"/>
+
+          <TextBlock Text="Prénom *" FontSize="11" Foreground="#555"/>
+          <TextBox Text="{Binding EditFirstName}" Watermark="Prénom"/>
+
+          <TextBlock Text="Nom *" FontSize="11" Foreground="#555"/>
+          <TextBox Text="{Binding EditLastName}" Watermark="Nom"/>
+
+          <TextBlock Text="Date de naissance (JJ/MM/AAAA)" FontSize="11" Foreground="#555"/>
+          <TextBox Text="{Binding EditBirthText}" Watermark="ex: 15/03/1990"/>
+
+          <TextBlock Text="Classement ELO initial" FontSize="11" Foreground="#555"/>
+          <TextBox Text="{Binding EditEloText}" Watermark="ex: 1200"/>
+
+          <TextBlock Text="Nationalité" FontSize="11" Foreground="#555"/>
+          <TextBox Text="{Binding EditNationality}" Watermark="ex: BEL"/>
+
+          <TextBlock Text="Email" FontSize="11" Foreground="#555"/>
+          <TextBox Text="{Binding EditEmail}" Watermark="email@exemple.com"/>
+
+          <TextBlock Text="Téléphone" FontSize="11" Foreground="#555"/>
+          <TextBox Text="{Binding EditPhone}" Watermark="+32 ..."/>
+
+          <!-- Message d'erreur -->
+          <Border IsVisible="{Binding EditError, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"
+                  Background="#FFF0F0" BorderBrush="#FFAAAA" BorderThickness="1"
+                  CornerRadius="4" Padding="8,6" Margin="0,4,0,0">
+            <TextBlock Text="{Binding EditError}" Foreground="#CC0000"
+                       FontSize="11" TextWrapping="Wrap"/>
+          </Border>
+
+          <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,10,0,0">
+            <Button Content="✔ Sauvegarder" Command="{Binding SaveCommand}"
+                    Background="#3A7BD5" Foreground="White" Padding="10,6" FontWeight="SemiBold"/>
+            <Button Content="Annuler" Command="{Binding CancelCommand}" Padding="10,6"/>
+          </StackPanel>
+        </StackPanel>
+      </ScrollViewer>
+    </Border>
+
+    <!-- DataGrid joueurs avec scroll -->
+    <DataGrid ItemsSource="{Binding Players}"
+              SelectedItem="{Binding SelectedPlayer}"
+              AutoGenerateColumns="False"
+              IsReadOnly="True"
+              GridLinesVisibility="Horizontal"
+              HorizontalScrollBarVisibility="Auto"
+              VerticalScrollBarVisibility="Auto">
+      <DataGrid.Columns>
+        <DataGridTextColumn Header="Prénom"       Binding="{Binding FirstName}"   Width="120" MinWidth="80"/>
+        <DataGridTextColumn Header="Nom"          Binding="{Binding LastName}"    Width="130" MinWidth="80"/>
+        <DataGridTextColumn Header="Né(e) le"     Binding="{Binding DateOfBirth, StringFormat={}{0:dd/MM/yyyy}}" Width="95" MinWidth="75"/>
+        <DataGridTextColumn Header="ELO"          Binding="{Binding EloRating}"   Width="65"  MinWidth="50"/>
+        <DataGridTextColumn Header="Nat."         Binding="{Binding Nationality}" Width="60"  MinWidth="45"/>
+        <DataGridTextColumn Header="Email"        Binding="{Binding Email}"       Width="180" MinWidth="100"/>
+        <DataGridTextColumn Header="Téléphone"    Binding="{Binding Phone}"       Width="120" MinWidth="80"/>
+        <DataGridTextColumn Header="Inscrit le"   Binding="{Binding RegistrationDate, StringFormat={}{0:dd/MM/yyyy}}" Width="90" MinWidth="75"/>
+      </DataGrid.Columns>
+    </DataGrid>
+
+  </DockPanel>
+</UserControl>

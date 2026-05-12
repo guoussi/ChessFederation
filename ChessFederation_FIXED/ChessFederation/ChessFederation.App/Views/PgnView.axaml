@@ -1,0 +1,102 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:ChessFederation.App.ViewModels"
+             xmlns:m="using:ChessFederation.Core.Models"
+             x:Class="ChessFederation.App.Views.PgnView"
+             x:DataType="vm:PgnViewModel">
+
+  <DockPanel Margin="16">
+
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+      <TextBlock Text="Historique PGN / Rejeu" FontSize="20"
+                 FontWeight="Bold" VerticalAlignment="Center"/>
+      <Button Content="💾 Exporter .pgn" Command="{Binding ExportFileCommand}"
+              HorizontalAlignment="Right" Padding="10,5"
+              Background="#3A7BD5" Foreground="White"/>
+    </DockPanel>
+
+    <TextBlock DockPanel.Dock="Bottom" Text="{Binding Status}"
+               Foreground="Gray" Margin="0,6,0,0" FontSize="12"/>
+
+    <Grid ColumnDefinitions="190,210,*">
+
+      <!-- Compétitions -->
+      <DockPanel Grid.Column="0" Margin="0,0,8,0">
+        <TextBlock DockPanel.Dock="Top" Text="Compétition"
+                   FontWeight="SemiBold" Margin="0,0,0,6" FontSize="13"/>
+        <ListBox ItemsSource="{Binding Competitions}"
+                 SelectedItem="{Binding SelectedCompetition}"
+                 SelectionChanged="OnCompSelected"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="m:Competition">
+              <TextBlock Text="{Binding Name}" TextWrapping="Wrap"
+                         Padding="6,4" FontSize="12"/>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <!-- Parties -->
+      <DockPanel Grid.Column="1" Margin="0,0,8,0">
+        <TextBlock DockPanel.Dock="Top" Text="Partie"
+                   FontWeight="SemiBold" Margin="0,0,0,6" FontSize="13"/>
+        <ListBox ItemsSource="{Binding Games}"
+                 SelectedItem="{Binding SelectedGame}"
+                 SelectionChanged="OnGameSelected"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto">
+          <ListBox.ItemTemplate>
+            <DataTemplate DataType="m:Game">
+              <StackPanel Margin="6,4">
+                <TextBlock Text="{Binding WhitePlayer.FullName}"
+                           FontSize="12" FontWeight="SemiBold"/>
+                <TextBlock Text="{Binding BlackPlayer.FullName}"
+                           FontSize="11" Foreground="#666"/>
+                <TextBlock Text="{Binding ResultLabel}"
+                           FontSize="11" Foreground="#3A7BD5"/>
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+
+      <!-- PGN + tableau coups -->
+      <DockPanel Grid.Column="2">
+
+        <!-- Tableau des coups en bas -->
+        <Border DockPanel.Dock="Bottom" Height="190" Margin="0,10,0,0"
+                BorderBrush="#DDD" BorderThickness="0,1,0,0">
+          <DockPanel Margin="0,8,0,0">
+            <TextBlock DockPanel.Dock="Top" Text="Coups de la partie"
+                       FontWeight="SemiBold" Margin="0,0,0,6" FontSize="13"/>
+            <DataGrid ItemsSource="{Binding Moves}"
+                      IsReadOnly="True"
+                      AutoGenerateColumns="False"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalScrollBarVisibility="Auto"
+                      VerticalScrollBarVisibility="Auto">
+              <DataGrid.Columns>
+                <DataGridTextColumn Header="#"      Binding="{Binding Num}"   Width="45"  MinWidth="35"/>
+                <DataGridTextColumn Header="Blancs" Binding="{Binding White}" Width="*"   MinWidth="80"/>
+                <DataGridTextColumn Header="Noirs"  Binding="{Binding Black}" Width="*"   MinWidth="80"/>
+              </DataGrid.Columns>
+            </DataGrid>
+          </DockPanel>
+        </Border>
+
+        <!-- Texte PGN -->
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Top" Text="Notation PGN"
+                     FontWeight="SemiBold" Margin="0,0,0,6" FontSize="13"/>
+          <TextBox Text="{Binding PgnText}"
+                   IsReadOnly="True"
+                   FontFamily="Courier New, Monospace"
+                   FontSize="12"
+                   AcceptsReturn="True"
+                   TextWrapping="Wrap"
+                   ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+        </DockPanel>
+      </DockPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

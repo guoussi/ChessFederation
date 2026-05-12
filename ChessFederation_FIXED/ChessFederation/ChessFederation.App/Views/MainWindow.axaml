@@ -1,0 +1,62 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:ChessFederation.App.ViewModels"
+        xmlns:v="using:ChessFederation.App.Views"
+        x:Class="ChessFederation.App.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Gestion des matchs – Fédération d'Échecs"
+        Width="1150" Height="720"
+        WindowStartupLocation="CenterScreen">
+
+  <DockPanel>
+    <!-- barre de navigation à gauche -->
+    <Border DockPanel.Dock="Left" Background="#2C2C3E" Width="170">
+      <StackPanel Margin="0,16,0,0" Spacing="2">
+        <TextBlock Text="♟ Échecs" FontSize="17" FontWeight="Bold"
+                   Foreground="White" Margin="14,0,0,18"/>
+        <Button Content="Joueurs"        Command="{Binding GoToPlayersCommand}"      Classes="Nav"/>
+        <Button Content="Compétitions"   Command="{Binding GoToCompetitionsCommand}" Classes="Nav"/>
+        <Button Content="Parties"        Command="{Binding GoToGamesCommand}"        Classes="Nav"/>
+        <Button Content="Classement ELO" Command="{Binding GoToRankingCommand}"      Classes="Nav"/>
+        <Button Content="PGN / Rejeu"    Command="{Binding GoToPgnCommand}"          Classes="Nav"/>
+      </StackPanel>
+    </Border>
+
+    <!-- zone de contenu -->
+    <ContentControl Content="{Binding CurrentView}">
+      <ContentControl.DataTemplates>
+        <DataTemplate DataType="{x:Type vm:PlayersViewModel}">
+          <v:PlayersView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:CompetitionsViewModel}">
+          <v:CompetitionsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GamesViewModel}">
+          <v:GamesView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:RankingViewModel}">
+          <v:RankingView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:PgnViewModel}">
+          <v:PgnView/>
+        </DataTemplate>
+      </ContentControl.DataTemplates>
+    </ContentControl>
+  </DockPanel>
+
+  <Window.Styles>
+    <Style Selector="Button.Nav">
+      <Setter Property="HorizontalAlignment" Value="Stretch"/>
+      <Setter Property="HorizontalContentAlignment" Value="Left"/>
+      <Setter Property="Foreground" Value="#CCCCCC"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Padding" Value="14,10"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="CornerRadius" Value="0"/>
+    </Style>
+    <Style Selector="Button.Nav:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="#3E3E55"/>
+    </Style>
+  </Window.Styles>
+</Window>
